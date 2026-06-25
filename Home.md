@@ -9,29 +9,30 @@ It needs to have:
 - thread = pthread_t
 - id = int
 - is_compiling = int
-- compiling_score = int
-- compiling_quota = int
-- last_compile = long
-- time_to_burn = long
-- time_to_compile = long
-- time_to_debug = long
-- time_to_refac = long
-- start_time = long
-- dongle_cooldown = int
-- scheduler = char *
-- dead = *int
+- compiling_score = int | NEEDS LOCK TO READ/WRITE
+- last_compile = long | NEEDS LOCK TO READ/WRITE
 - r_dongle = *pthread_mutex_t
 - l_dongle = *pthread_mutex_t
 - dead_lock = *pthread_mutex_t
 - compile_lock = *pthread_mutex_t
-- write_lock = *pthread_mutex_t
+- print_lock = *pthread_mutex_t
+- sim = *t_simulation
 
 ### Simulation
+- thread = pthread_t
 - nb_of_coders = int
+- start_time = long
 - dead_flag = int
 - dead_lock = pthread_mutex_t
 - compile_lock = pthread_mutex_t
-- write_lock = pthread_mutex_t
+- print_lock = pthread_mutex_t
+- time_to_burn = long
+- time_to_compile = long
+- time_to_debug = long
+- time_to_refac = long
+- compiling_quota = int
+- dongle_cooldown = float
+- scheduler = char *
 - *coders = t_coders
 
 ## Main Thread
@@ -44,10 +45,11 @@ It needs to have:
 
 - pthread_join both threads.
 - destroy all mutexex.
+- free all allocated data
 ### Coder Routine
 Must:
 - Cast arg to t_coder * / t_coder *coder = (t_coder *)arg;
-- Check if dead-flag is 1
+- Check if simulation dead-flag is 1 / if it is, exit
 - Print each time a coder takes a dongle (timestamp id has taken a dongle!)
 
 - Compile and print / Lock dongles, update last_compile, lock print mutex, print, unlock print, and unlock dongles
