@@ -1,0 +1,1 @@
+- Always pass everything by reference. Most importantly structs.
