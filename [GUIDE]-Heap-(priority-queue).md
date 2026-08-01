@@ -6,11 +6,11 @@ Binary heap é a estrutura de dados que usaremos para armazenar a fila num array
 Para forçar essa regra, usaremos binary min-heap. Min-heap significa que o __menor__ nó sempre estará no index [0] do array. A invariante desse sistema é __todo nó deve ser melhor que suas crianças__, ou, nesse caso, menor. 
 
 Não iremos armazenar ponteiros para as crianças, mas sim usar aritmética dos indexes, isso é um array afinal de contas. \
-
-O array de exemplo: \
-index:  0     1     2     3     4     5 \
-valor:  10    20    30    25    40    35 \
 ```
+O array de exemplo:
+index:  0     1     2     3     4     5 
+valor:  10    20    30    25    40    35 
+
 Representa esta árvore:
          10          <- root = melhor
        /    \
