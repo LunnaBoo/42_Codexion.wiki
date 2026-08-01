@@ -26,3 +26,8 @@ criança a direita do índice i = 2*i + 2
 pai do índice i = (i-1) / 2
 
 Parece complicado a princípio, mas depois de bater cabeça um pouco faz sentido e fica fácil.
+
+### Como são feitas as operações
+Após qualquer operação a invariante será quebrada e deverá ser restaurada. Isso significa que em caso de push, iremos inserir o novo nó _canto inferior esquerdo_, ou seja, no _último index_. Provavelmente esse nó estará no lugar errado, por isso disse que a invariante foi quebrada. \
+Para resolver comparamos o **novo nó** com seu **nó pai** (que estará em (i-1) / 2) e se **a criança, o novo nó**, for melhor que seu **nó pai**, iremos troca-los de lugar. \
+Nesse ponto é só questão de continuar repetindo esse processo até que novo nó seja pior que seu nó pai. Isso fará com que ele vá subindo a árvore até se encaixar onde deveria estar. Assim, restaurando a invariante da min-heap (todo nó deve ser melhor que suas crianças).
