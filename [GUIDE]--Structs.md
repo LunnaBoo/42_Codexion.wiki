@@ -84,3 +84,7 @@ typedef struct s_simulation
 	t_dongle		*dongles;
 }	t_simulation;
 ```
+# Inicializando os structs
+A ideia principal que devemos manter ao inicializar os structs é estruturar o processo em pequenas etapas. Se uma etapa falhar, desfaça tudo que foi feito até ali. Isso é importante para evitarmos leaks de memória mais pra frente. \
+Então, faça uma coisa de cada vez e mantenha o código organizado. A última coisa que queremos é alocar memória num canto, esquecer e depois ter um leak por não ter desalocado.
+
