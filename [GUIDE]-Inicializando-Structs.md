@@ -80,9 +80,4 @@ typedef struct s_simulation
 	t_coder			*coders;
 	t_dongle		*dongles;
 }	t_simulation;
-
-long	get_current_time(void);
-int		ft_usleep(size_t milliseconds);
-int		ft_isdigit(int c);
-
 ```
