@@ -28,8 +28,8 @@ pai do índice i = (i-1) / 2
 Parece complicado a princípio, mas depois de bater cabeça um pouco faz sentido e fica fácil.
 
 ### Como são feitas as operações
-Após qualquer operação a invariante será quebrada e deverá ser restaurada. Isso significa que em caso de push, iremos inserir o novo nó _canto inferior direito_, ou seja, no _último index_. Provavelmente esse nó estará no lugar errado, por isso disse que a invariante foi quebrada. \
-Para resolver comparamos o **novo nó** com seu **nó pai** (que estará em (i-1) / 2) e se **a criança, o novo nó**, for melhor que seu **nó pai**, iremos troca-los de lugar. \
+Após qualquer operação a invariante será quebrada e deverá ser restaurada. Isso significa que, em caso de push, iremos inserir o novo nó no _último index_, no final do array. Provavelmente esse nó estará no lugar errado, por isso disse que a invariante foi quebrada. \
+Para resolver comparamos o **novo nó** com seu **nó pai** (que estará em (i-1) / 2), e se **a criança, o novo nó**, for melhor que seu **nó pai** iremos troca-los de lugar. \
 Nesse ponto é só questão de continuar repetindo esse processo até que novo nó seja pior que seu nó pai. Isso fará com que ele vá subindo a árvore até se encaixar onde deveria estar. Assim, restaurando a invariante da min-heap (todo nó deve ser melhor que suas crianças).
 
 O mesmo acontece em caso de pop, mas nesse caso o nó root, index 0, é retirado e o último nó é colocado no lugar, quebrando a invariante. Daqui em diante é parecido com o push, mas nesse caso o novo root é que irá descer. Iremos comparar as crianças para achar a melhor e então comparar com o root. Se a melhor criança for melhor do que o root, trocam de lugar. E o processo de repete até que o nó seja encaixado no lugar correto, nesse caso quando todas crianças forem piores do que ele.
