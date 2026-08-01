@@ -31,7 +31,7 @@ It needs to have:
 - time_to_debug = long
 - time_to_refac = long
 - compiling_quota = int
-- dongle_cooldown = float
+- dongle_cooldown = long
 - scheduler = char *
 - *coders = t_coders
 
