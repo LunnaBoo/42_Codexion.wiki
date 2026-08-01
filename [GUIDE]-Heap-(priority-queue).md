@@ -14,9 +14,9 @@ valor:  10    20    30    25    40    35
 Representa esta árvore:
          10          <- root = melhor
        /    \
-     20      30      <- criança de 0
+     20      30      <- crianças de 0
     /  \    /
-   25  40  35         <- criança de 1 e 2.
+   25  40  35         <- crianças de 1 e 2.
 ```
 A árvore existe dentro dos índices do array.
 
