@@ -28,12 +28,15 @@ typedef struct s_heap_node
 	long	seq;
 }	t_heap_node;
 
+typedef int				(*t_heap_cmp)(t_heap_node *, t_heap_node *);
+
 typedef struct s_heap
 {
 	t_heap_node	*nodes;
 	int			size;
 	int			capacity;
-	int			(*cmp)(t_heap_node *, t_heap_node *);
+	long		seq;
+	t_heap_cmp	cmp;
 }	t_heap;
 
 typedef struct s_dongle
