@@ -9,7 +9,7 @@ Não iremos armazenar ponteiros para as crianças, mas sim usar aritmética dos 
 
 O array de exemplo: \
 index:  0     1     2     3     4     5 \
-value:  10    20    30    25    40    35 \
+valor:  10    20    30    25    40    35 \
 ```
 Representa esta árvore:
          10          <- root = melhor
