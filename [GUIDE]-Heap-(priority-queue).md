@@ -33,3 +33,11 @@ Para resolver comparamos o **novo nó** com seu **nó pai** (que estará em (i-1
 Nesse ponto é só questão de continuar repetindo esse processo até que novo nó seja pior que seu nó pai. Isso fará com que ele vá subindo a árvore até se encaixar onde deveria estar. Assim, restaurando a invariante da min-heap (todo nó deve ser melhor que suas crianças).
 
 O mesmo acontece em caso de pop, mas nesse caso o nó root, index 0, é retirado e o último nó é colocado no lugar, quebrando a invariante. Daqui em diante é parecido com o push, mas nesse caso o novo root é que irá descer. Iremos comparar as crianças para achar a melhor e então comparar com o root. Se a melhor criança for melhor do que o root, trocam de lugar. E o processo de repete até que o nó seja encaixado no lugar correto, nesse caso quando todas crianças forem piores do que ele.
+
+### Ok, mas como comparar os nós?
+A heap não decide sozinha qual nó é melhor ou pior, ela delega essa comparação a uma função, que será o comparador. \
+A função fará o seguinte:
+1. Se a->priority < b->priority, então **a** é melhor (min-heap, menor = melhor)
+2. Se a->priority > b->priority, então **b** é melhor (min-heap, menor = melhor)
+3. Se a->priority == b->priority, então teremos que decidir por _sequência_, qual nó entrou primeiro na fila.
+4. Se a->priority == b->priority, então os nós são equivalentes (mantém no lugar).
