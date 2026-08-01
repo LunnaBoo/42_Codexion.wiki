@@ -40,4 +40,4 @@ A função fará o seguinte:
 1. Se a->priority < b->priority, então **a** é melhor (min-heap, menor = melhor)
 2. Se a->priority > b->priority, então **b** é melhor (min-heap, menor = melhor)
 3. Se a->priority == b->priority, então teremos que decidir por _sequência_, é melhor o nó que entrou primeiro na fila.
-4. Se a->priority == b->priority e os dois entraram ao mesmo tempo na fila, os nós são equivalentes.
+4. Se a->priority == b->priority e os dois entraram ao mesmo tempo na fila, os nós são equivalentes. (fallback defensivo, nunca vai acontecer na simulação).
