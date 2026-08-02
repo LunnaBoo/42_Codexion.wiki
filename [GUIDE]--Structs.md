@@ -103,11 +103,11 @@ if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
 	return (0);
 }
 ```
-Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
+Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falhar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
 
 Já que usei os mutexes de exemplo, vou aproveitar para explicar o porquê de cada um deles existir. O *dead_lock* protege a variável *dead_flag*, que serve pra sinalizar o fim da simulação. \
-O *compile_lock* que protege as variavéis *compiling_score* e *last_compile* de cada coder, que são alteradas múltiplas vezes durante a simulação. Isso é importante para que a *Monitor Thread* seja capaz de monitorar essas variáveis sem correr riscos de ler lixo nem valores datados. \
-Já o *print_lock* é necessário para evitar que as mensagens de log (coder X fez tal coisa etc) não se sobreponham, não printem ao mesmo tempo. 
+O *compile_lock* que protege as variáveis *compiling_score* e *last_compile* de cada coder, que são alteradas múltiplas vezes durante a simulação. Isso é importante para que a *Monitor Thread* seja capaz de monitorar essas variáveis sem correr riscos de ler lixo nem valores datados. \
+Já o *print_lock* é necessário para evitar que as mensagens de log (coder X fez tal coisa etc) não se sobreponham.
 
 Sobre os arrays, como o array de dongles, é importante que o array inteiro seja alocado com um único malloc. Isso garante que um único free() consiga limpar todos os dongles, mantém as coisas organizadas. \
 Depois de mallocar o array, inicializamos cada dongle dentro dele (campos + mutexes) seguindo a mesma regra: se um mutex falhar, destruímos os anteriores antes de retornar.
