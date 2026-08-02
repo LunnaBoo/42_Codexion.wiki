@@ -46,7 +46,7 @@ Será responsável por monitorar a simulação, checando a cada 1ms, e a parar q
 As etapas dela são, respectivamente:
 1. While(1):
    1. mutex_lock no compile_lock
-   2. Checar se algum coder teve burnout ou se algum completou o quota. Se sim, break.
+   2. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
    3. Se não, unlock no compile_lock
    4. sleep(1000), checar a casa 1ms.
 2. mutex_lock no dead_lock
