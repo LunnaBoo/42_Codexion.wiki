@@ -1,5 +1,5 @@
 **Precisaremos de uma priority queue para ordenar os coders esperando para usar um dongle já ocupado**. Em python isso é bastante fácil, temos bibliotecas como heapq que trazem implementações prontas de priority queue feitas com binary min-heap. \
-Mas, aqui, não podemos usar nada disso. Precisamos implementar a priority queue por conta pŕopria.
+Mas, aqui, não podemos usar nada disso. Precisamos implementar a priority queue por conta pŕopria. A fila é importante para arbitrar qual coder esperando por um dongle irá recebe-lo quando for desocupado, usando FIFO ou EDF. Sem isso, o burnout precoce é garantido.
 
 # Heap
 Binary heap é a estrutura de dados que usaremos para armazenar a fila num array de forma que inserir e retirar itens seja rápido. A regra das priority queues é que sempre que um nó é retirado ele deve ser o nó de maior prioridade da fila. \
