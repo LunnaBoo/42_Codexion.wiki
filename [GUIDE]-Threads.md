@@ -1,24 +1,20 @@
-In process management, a program under execution is known as a process and thread is a basic unit of execution. Which means each program can have a number of processes associated with it, and each process can have a number of threads executing in it.
+Em gerenciamento de processos, um programa em execução é chamado de processo e uma thread é uma unidade básica de execução. Isso significa que cada programa pode ter um número de processos associados a ele, e cada processo pode ter um número de threads o executando.
 
-It is a basic unit of CPU utilization. \
-Each thread comprises:
-1. A thread ID
-2. A program counter
-3. A register set
-4. A stack
-It shares with other threads belonging to the same process its code section, data section and other operating-system resources, such as open files and signals.
+Cada Thread tem:
+1. Um ID
+2. Um Program Counter
+3. Um Register Set
+4. Uma Stack
+Ela compartilha com outras threads pertencentes ao mesmo processo sua seção de código, seção de data/dados e outros recursos do sistema operacional, como arquivos e sinais.
 
-A traditional / heavyweight process has a single thread of control. If a process has multiple threads of control, it can perform more than one task a time.
+Um processo tradicional tem uma única thread de controle. Se um processo tem múltiplas, pode performar mais de uma tarefa ao mesmo tempo.
 
 <img width="783" height="333" alt="image" src="https://github.com/user-attachments/assets/5ec0d845-2eb1-47f5-9dfa-69d5bbc9622e" />
 
 # Race Conditions
-Race conditions are a common problem im multithreaded programming. They occur when multiple tasks or threads access a shared resource without sufficient protections, leading to undefined or unpredictable behavior.
-- Two or more threads concurrently accessing a location of memory
-- One of them is a write
-- One of the is off sync
+Race conditions são um problema comum em programas multi-thread. Elas acontecem quando múltiplas tarefas ou threads acessam um mesmo recurso compartilhado sem proteções o bastante, levando a comportamento indefinido e imprevisível.
 
-Uma race condition pode acontecer quando 2 ou mais threads tentam acessar e modificar a mesma variável ao mesmo tempo. Pode levar a um erro no valor final da variável.
+Em outras palavras, pode acontecer quando 2 ou mais threads tentam acessar, ler ou modificar, a mesma variável ao mesmo tempo. Pode levar a um erro no valor final da variável e a comportamento indefinido.
 
 # Mutex
 A solução para race conditions. É como um cadeado (lock) que protege um bloco de código e só pode ser executado pelo dono do cadeado até que ele o destranque. \
