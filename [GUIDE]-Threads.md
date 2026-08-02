@@ -1,3 +1,4 @@
+# O que são
 Em gerenciamento de processos, um programa em execução é chamado de processo e uma thread é uma unidade básica de execução. Isso significa que cada programa pode ter um número de processos associados a ele, e cada processo pode ter um número de threads o executando.
 
 Cada Thread tem:
@@ -21,3 +22,5 @@ A solução para race conditions. É como um cadeado (lock) que protege um bloco
 Dessa forma, uma thread pode trancar o cadeado, modificar a variável, e só então destrancar. Se uma segunda thread chegar ao mesmo tempo, não vai conseguir modificar a variável por causa do mutex aplicado pela outra.
 
 É importante inicializar e destruir o mutex após terminar de usa-lo, ou não vai funcionar.
+
+# Routines
