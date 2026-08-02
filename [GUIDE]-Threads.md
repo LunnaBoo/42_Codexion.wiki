@@ -31,13 +31,14 @@ Nosso programa terá duas:
 1. Checar através da dead_flag se a simulação terminou.
 2. Se não terminou, rode o ciclo completo:
    1. Pegue os dois dongles
-   2. last_compile = get_current_time()
-   3. compiling_score++
-   4. Faça o log (Coder X is compiling)
-   5. Compile
-   6. Devolva os dongles
-   7. Faça o log (Coder X is debugging)
-   8. Faça o log (Coder X is refactoring)
+   2. Faça o log dos dois dongles.
+   3. last_compile = get_current_time()
+   4. compiling_score++
+   5. Faça o log (Coder X is compiling)
+   6. Compile
+   7. Devolva os dongles
+   8. Faça o log (Coder X is debugging)
+   9. Faça o log (Coder X is refactoring)
 
 Não esqueça que a cada ação do coder (compiling, debugging e refactoring) existe um sleep() referente ao tempo passado nos argumentos do programa. E também não esqueça dos mutexes/locks, eles foram criados no t_simulation e passados por referência a cada t_coder por um motivo, use-os.
 
