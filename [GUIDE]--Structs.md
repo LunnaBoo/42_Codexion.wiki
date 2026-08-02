@@ -87,4 +87,40 @@ typedef struct s_simulation
 # Inicializando os structs
 A ideia principal que devemos manter ao inicializar os structs é estruturar o processo em pequenas etapas. Se uma etapa falhar, desfaça tudo que foi feito até ali. Isso é importante para evitarmos leaks de memória mais pra frente. \
 Então, faça uma coisa de cada vez e mantenha o código organizado. A última coisa que queremos é alocar memória num canto, esquecer e depois ter um leak por não ter desalocado.
+Leve como exemplo a inicialização dos mutexes que serão compartilhados entre todos os coders:
+```c
+if (pthread_mutex_init(&sim->dead_lock, NULL) != 0)
+	return (0);
+if (pthread_mutex_init(&sim->compile_lock, NULL) != 0)
+{
+	pthread_mutex_destroy(&sim->dead_lock);
+	return (0);
+}
+if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
+{
+	pthread_mutex_destroy(&sim->dead_lock);
+	pthread_mutex_destroy(&sim->compile_lock);
+	return (0);
+}
+```
+Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
 
+Já que usei os mutexes de exemplo, vou aproveitar para explicar o porquê de cada um deles existir. O *dead_lock* protege a variável *dead_flag*, que serve pra sinalizar o fim da simulação. \
+O *compile_lock* que protege as variavéis *compiling_score* e *last_compile* de cada coder, que são alteradas múltiplas vezes durante a simulação. Isso é importante para que a *Monitor Thread* seja capaz de monitorar essas variáveis sem correr riscos de ler lixo nem valores datados. \
+Já o *print_lock* é necessário para evitar que as mensagens de log (coder X fez tal coisa etc) não se sobreponham, não printem ao mesmo tempo. 
+
+Sobre os arrays, como o array de dongles, é importante que o array inteiro seja alocado com um único malloc. Isso garante que um único free() consiga limpar todos os dongles, mantém as coisas organizadas. \
+Depois de mallocar o array, aí sim podemos mallocar cada dongle dentro dele seguindo a mesma regra de antes: se um falha, destruimos todos os anteriores antes de retornar.
+
+O mesmo vale para o array de coders, exceto que temos que ser cuidadosos ao declarar o dongle direito e esquerdo de cada um para que a "mesa circular" deles faça sentido e os dongles sejam corretamente compartilhados entre eles. \
+É bom lembrar também que os coders tem __ponteiros__ para os mutexes da t_simulation, sem isso perdemos o estado compartilhado dos mutexes e a consistência da simulação.
+
+Caso precise de ajuda com a lógica de "mesa circular" dos coders, essa é a receita de bolo:
+```c
+r_dongle = &dongles[i] // O dongle direito do coder i é o dongle i.
+l_dongle = &dongles[(i + 1) % nb] // O dongle esquerdo do coder i é o dongle (i + 1) % nb. 
+```
+
+Aqui *nb* é o número total de coders, e consequentemente de dongles, e o módulo é importante para que quando o i se torne equivalente a nb ele retorne ao primeiro dongle. \
+Ou seja, se i=3 e nb=4, e queremos o dongle esquerdo do coder 3, então faremos 3 + 1 = 4. Acontece que o dongle 4 não existe, levando em consideração que a lista de dongles é indexada a zero. Então a essa altura já temos dongle[0] até dongle[3], totalizando 4. \
+É aqui que entra o % nb, 4 % 4 = 0, ou seja, o dongle a esquerda do coder 3 é o dongle[0]. Essa é uma estratégia básica de fazer com que o array volte ao começo após chegar no limite, impedindo que acesse memória não alocada.
