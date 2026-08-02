@@ -24,3 +24,32 @@ Dessa forma, uma thread pode trancar o cadeado, modificar a variável, e só ent
 É importante inicializar e destruir o mutex após terminar de usa-lo, ou não vai funcionar.
 
 # Routines
+São blocos de código, como uma função, que uma Thread executa de maneira independente do resto do programa. Também são chamadas de tarefas, Tasks. \
+Nosso programa terá duas:
+### Coder Routine
+É o loop de trabalho de cada coder. As etapas dela são respectivamente:
+1. Checar através da dead_flag se a simulação terminou.
+2. Se não terminou, rode o ciclo completo:
+   1. Pegue os dois dongles
+   2. last_compile = get_current_time()
+   3. compiling_score++
+   4. Faça o log (Coder X is compiling)
+   5. Compile
+   6. Devolva os dongles
+   7. Faça o log (Coder X is debugging)
+   8. Faça o log (Coder X is refactoring)
+
+Não esqueça que a cada ação do coder (compiling, debugging e refactoring) existe um sleep() referente ao tempo passado nos argumentos do programa. E também não esqueça dos mutexes/locks, eles foram criados no t_simulation e passados por referência a cada t_coder por um motivo, use-os.
+
+### Monitor Routine
+Será responsável por monitorar a simulação, checando a cada 1ms, e a parar quando chegar ao fim, dentro dos 10ms de tolerância. \
+As etapas dela são, respectivamente:
+1. While(1):
+   1. mutex_lock no compile_lock
+   2. Checar se algum coder teve burnout ou se algum completou o quota. Se sim, break.
+   3. Se não, unlock no compile_lock
+   4. sleep(1000), checar a casa 1ms.
+2. mutex_lock no dead_lock
+3. dead_flag = 1
+4. Unlock no dead_lock
+5. Se houve burnout, faça o log do burnout. Simulação finalizada.
