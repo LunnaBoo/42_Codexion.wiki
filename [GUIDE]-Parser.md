@@ -31,5 +31,5 @@ Algumas funções e em poucas linhas tá resolvido.
 > time_to_burnout.
 > • Each coder has a number ranging from 1 to number_of_coders.
 > • Coder number 1 sits next to coder number number_of_coders.
-> Any other coder number N sits between coder number N - 1 and coder number N
-> + 1.
+Any other coder number N sits between coder number N - 1 and coder number N
++ 1.
