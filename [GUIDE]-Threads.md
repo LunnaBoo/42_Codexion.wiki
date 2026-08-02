@@ -21,7 +21,7 @@ Em outras palavras, pode acontecer quando 2 ou mais threads tentam acessar, ler 
 A solução para race conditions. É como um cadeado (lock) que protege um bloco de código e só pode ser executado pelo dono do cadeado até que ele o destranque. \
 Dessa forma, uma thread pode trancar o cadeado, modificar a variável, e só então destrancar. Se uma segunda thread chegar ao mesmo tempo, não vai conseguir modificar a variável por causa do mutex aplicado pela outra.
 
-É importante inicializar e destruir o mutex após terminar de usa-lo, ou não vai funcionar.
+É importante inicializar e destruir o mutex após terminar de usá-lo, ou não vai funcionar.
 
 # Routines
 São blocos de código, como uma função, que uma Thread executa de maneira independente do resto do programa. Também são chamadas de tarefas, Tasks. \
