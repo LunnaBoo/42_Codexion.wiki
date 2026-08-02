@@ -1,4 +1,4 @@
-**Precisaremos de uma priority queue para ordenar os coders esperando para usar um dongle já ocupado**. Em python isso é bastante fácil, temos bibliotecas como heapq que trazem implementações prontas de priority queue feitas com binary min-heap
+**Precisaremos de uma priority queue para ordenar os coders esperando para usar um dongle já ocupado**. Em python isso é bastante fácil, temos bibliotecas como heapq que trazem implementações prontas de priority queue feitas com binary min-heap. \
 Mas, aqui, não podemos usar nada disso. Precisamos implementar a priority queue por conta pŕopria.
 
 # Heap
