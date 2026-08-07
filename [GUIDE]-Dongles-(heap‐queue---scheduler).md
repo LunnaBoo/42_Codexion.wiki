@@ -1,4 +1,5 @@
-Aqui é onde iremos usar a priority queue que descrevo no [[[GUIDE] Heap (priority queue)]]. O fluxo aqui será:
+Aqui é onde iremos usar a priority queue que descrevo no [[[GUIDE] Heap (priority queue)]]. É importante dizer que cada dongle terá uma propriedade **wait_queue**, que é um t_heap, ou seja, cada dongle terá sua própria fila de espera/priority queue. \
+O fluxo aqui será:
 1. Coder pede um dongle (detalhe: coders sempre irão pedir dois dongles de uma vez, já que precisam de dois para compilar).
 2. Se dongle estiver livre, sem nós na fila de espera e sem cooldown:
    1. Coder recebe o dongle imediatamente
