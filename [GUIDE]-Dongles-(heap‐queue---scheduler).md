@@ -1,6 +1,6 @@
 Aqui é onde iremos usar a priority queue que descrevo no [[[GUIDE] Heap (priority queue)]]. É importante dizer que cada dongle terá uma propriedade **wait_queue**, que é um t_heap, ou seja, cada dongle terá sua própria fila de espera/priority queue. \
 O fluxo aqui será:
-1. Coder pede um dongle em ordem crescente por id (explicação na seção abaixo sobre deadlocks).
+1. Coder pede dongles em ordem crescente por id (explicação na seção abaixo sobre deadlocks).
 2. Se dongle estiver livre, sem nós na fila de espera e sem cooldown:
    1. Coder recebe o dongle imediatamente
 3. Se dongle não estiver livre, tiver nós na fila de espera e/ou estiver em cooldown:
