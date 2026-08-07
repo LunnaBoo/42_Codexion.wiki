@@ -6,7 +6,7 @@ O fluxo aqui será:
 3. Se dongle não estiver livre, tiver nós na fila de espera e/ou estiver em cooldown:
    1. É criado um t_heap_node, que consiste do Coder, Prioridade, que é decidida com base no scheduler (FIFO ou EDF), e seq, um contador que serve para desempates em caso de prioridades iguais.
    2. O nó é colocado na fila e sua posição é decidida conforme as regras da fila, definido na Prioridade com base no scheduler.
-   3. A thread do Coder desse nó dorme, com pthread_cond_wait caso o dongle esteja ocupado ou com pthread_cond_timedwait caso esteja livre, mas em cooldown.
+   3. A thread do Coder desse nó dorme, com pthread_cond_wait caso o cooldown do dongle tenha terminado, mas o dongle já esteja ocupado novamente, ou com pthread_cond_timedwait caso esteja livre, mas em cooldown. No primeiro caso a thread só irá acordar com um pthread_cond_broadcast, no segundo pode ser tanto por isso quanto pelo tempo definido para espera, nesse caso o cooldown restante. 
    4. Quando o dongle é liberado, todos as threads de cada nó da fila acordam e disputam. Com disputar quero dizer que cada uma vai disputar pelo mutex do dongle em questão e aquela que conseguir vai passar pela seguinte verificação: a simulação ainda continua? O dongle está de fato livre? O dongle não está em cooldown? Sou a primeira (head) da fila? A Thread que responder sim a todas essas perguntas vence a disputa. Quem perde, volta a dormir.
    5. A thread vencedora se retira da fila (pop e marca o dongle como ocupado, adquirindo o dongle.
 
