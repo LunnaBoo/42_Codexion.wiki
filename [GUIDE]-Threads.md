@@ -46,10 +46,8 @@ Não esqueça que a cada ação do coder (compiling, debugging e refactoring) ex
 Será responsável por monitorar a simulação, checando a cada 1ms, e a parar quando chegar ao fim, dentro dos 10ms de tolerância. \
 As etapas dela são, respectivamente:
 1. While(1):
-   1. mutex_lock no compile_lock
-   2. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
-   3. Se não, unlock no compile_lock
-   4. sleep(1000), checar a casa 1ms.
+   1. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
+   2. Se não, usleep(1000), checar de novo a cada 1 ms.
 2. mutex_lock no dead_lock
 3. dead_flag = 1
 4. Unlock no dead_lock
