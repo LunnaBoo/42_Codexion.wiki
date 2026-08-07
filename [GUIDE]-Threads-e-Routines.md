@@ -30,7 +30,7 @@ Nosso programa terá duas:
 É o loop de trabalho de cada coder. As etapas dela são respectivamente:
 1. Checar através da dead_flag se a simulação terminou.
 2. Se não terminou, rode o ciclo completo:
-   1. Pegue os dois dongles (requisição feita sequencialmente, leia [[[GUIDE] Dongles (priority queue e scheduler]]
+   1. Pegue os dois dongles (requisição feita sequencialmente, leia [[[GUIDE] Dongles (heap-queue e scheduler]]
    2. Faça o log dos dois dongles.
    3. last_compile = get_current_time()
    4. compiling_score++
