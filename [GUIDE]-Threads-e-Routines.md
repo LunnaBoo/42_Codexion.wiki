@@ -51,4 +51,5 @@ As etapas dela são, respectivamente:
 2. mutex_lock no dead_lock
 3. dead_flag = 1
 4. Unlock no dead_lock
-5. Se houve burnout, faça o log do burnout. Simulação finalizada.
+5. pthread_cond_broadcast em TODOS os dongles para acordar todos os coders em suas filas de espera. (sem isso, eles só retornariam quando o cooldown expirasse).
+6. Se houve burnout, faça o log do burnout. Simulação finalizada.
