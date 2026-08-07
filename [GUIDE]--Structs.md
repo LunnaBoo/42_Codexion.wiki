@@ -59,7 +59,6 @@ typedef struct s_coder
 	t_dongle		*r_dongle;
 	t_dongle		*l_dongle;
 	pthread_mutex_t	*dead_lock;
-	pthread_mutex_t	*compile_lock;
 	pthread_mutex_t	*print_lock;
 	t_simulation	*sim;
 }	t_coder;
@@ -71,7 +70,6 @@ typedef struct s_simulation
 	long			start_time;
 	int				dead_flag;
 	pthread_mutex_t	dead_lock;
-	pthread_mutex_t	compile_lock;
 	pthread_mutex_t	print_lock;
 	long			time_to_burnout;
 	long			time_to_compile;
@@ -106,7 +104,7 @@ if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
 Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falhar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
 
 Já que usei os mutexes de exemplo, vou aproveitar para explicar o porquê de cada um deles existir. O *dead_lock* protege a variável *dead_flag*, que serve pra sinalizar o fim da simulação. \
-O *compile_lock* que protege as variáveis *compiling_score* e *last_compile* de cada coder, que são alteradas múltiplas vezes durante a simulação. Isso é importante para que a *Monitor Thread* seja capaz de monitorar essas variáveis sem correr riscos de ler lixo nem valores datados. \
+O̶ ̶*̶c̶o̶m̶p̶i̶l̶e̶_̶l̶o̶c̶k̶*̶ ̶q̶u̶e̶ ̶p̶r̶o̶t̶e̶g̶e̶ ̶a̶s̶ ̶v̶a̶r̶i̶á̶v̶e̶i̶s̶ ̶*̶c̶o̶m̶p̶i̶l̶i̶n̶g̶_̶s̶c̶o̶r̶e̶*̶ ̶e̶ ̶*̶l̶a̶s̶t̶_̶c̶o̶m̶p̶i̶l̶e̶*̶ ̶d̶e̶ ̶c̶a̶d̶a̶ ̶c̶o̶d̶e̶r̶,̶ ̶q̶u̶e̶ ̶s̶ã̶o̶ ̶a̶l̶t̶e̶r̶a̶d̶a̶s̶ ̶m̶ú̶l̶t̶i̶p̶l̶a̶s̶ ̶v̶e̶z̶e̶s̶ ̶d̶u̶r̶a̶n̶t̶e̶ ̶a̶ ̶s̶i̶m̶u̶l̶a̶ç̶ã̶o̶.̶ ̶I̶s̶s̶o̶ ̶é̶ ̶i̶m̶p̶o̶r̶t̶a̶n̶t̶e̶ ̶p̶a̶r̶a̶ ̶q̶u̶e̶ ̶a̶ ̶*̶M̶o̶n̶i̶t̶o̶r̶ ̶T̶h̶r̶e̶a̶d̶*̶ ̶s̶e̶j̶a̶ ̶c̶a̶p̶a̶z̶ ̶d̶e̶ ̶m̶o̶n̶i̶t̶o̶r̶a̶r̶ ̶e̶s̶s̶a̶s̶ ̶v̶a̶r̶i̶á̶v̶e̶i̶s̶ ̶s̶e̶m̶ ̶c̶o̶r̶r̶e̶r̶ ̶r̶i̶s̶c̶o̶s̶ ̶d̶e̶ ̶l̶e̶r̶ ̶l̶i̶x̶o̶ ̶n̶e̶m̶ ̶v̶a̶l̶o̶r̶e̶s̶ ̶d̶a̶t̶a̶d̶o̶s̶.̶ (compile lock deixou de ser útil na minha implementação atual [[[GUIDE] Threads e Routines]\
 Já o *print_lock* é necessário para evitar que as mensagens de log (coder X fez tal coisa etc) não se sobreponham.
 
 Sobre os arrays, como o array de dongles, é importante que o array inteiro seja alocado com um único malloc. Isso garante que um único free() consiga limpar todos os dongles, mantém as coisas organizadas. \
