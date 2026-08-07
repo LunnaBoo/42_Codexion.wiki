@@ -5,7 +5,7 @@ Cada Thread tem:
 1. Um ID
 2. Um Program Counter
 3. Um Register Set
-4. Uma Stack
+4. Uma Stack \
 Ela compartilha com outras threads pertencentes ao mesmo processo sua seção de código, seção de data/dados e outros recursos do sistema operacional, como arquivos e sinais.
 
 Um processo tradicional tem uma única thread de controle. Se um processo tem múltiplas, pode performar mais de uma tarefa ao mesmo tempo.
