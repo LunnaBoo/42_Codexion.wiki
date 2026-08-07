@@ -32,7 +32,7 @@ Nosso programa terá duas:
 1. Checar se dongle direito é igual a dongle esquerdo, se sim sigifica que tem apenas 1 coder e a thread dorme até entrar em burnout.
 2. Checar através da dead_flag se a simulação terminou.
 3. Se não terminou, rode o ciclo completo
-   1. Pegue os dois dongles (requisição feita sequencialmente, leia [[[GUIDE] Dongles (heap‐queue e scheduler)]])
+   1. Pegue os dois dongles (requisição feita em ordem crescente por id, leia [[[GUIDE] Dongles (heap‐queue e scheduler)]])
    2. Faça o log dos dois dongles.
    3. last_compile = get_current_time()
    4. compiling_score++
