@@ -41,7 +41,7 @@ Nosso programa terá duas:
    8. Faça o log (Coder X is debugging)
    9. Faça o log (Coder X is refactoring)
 
-Não esqueça que a cada ação do coder (compiling, debugging e refactoring) existe um sleep() referente ao tempo passado nos argumentos do programa. E também não esqueça dos mutexes/locks, eles foram criados no t_simulation e passados por referência a cada t_coder por um motivo, use-os.
+Não esqueça que a cada ação do coder (compiling, debugging e refactoring) existe um usleep(ms * 1000) referente ao tempo passado nos argumentos do programa. E também não esqueça dos mutexes/locks, eles foram criados no t_simulation e passados por referência a cada t_coder por um motivo, use-os.
 
 ### Monitor Routine
 Será responsável por monitorar a simulação, checando a cada 1ms, e a parar quando chegar ao fim, dentro dos 10ms de tolerância. \
