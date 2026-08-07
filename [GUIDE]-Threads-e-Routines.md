@@ -28,8 +28,9 @@ São blocos de código, como uma função, que uma Thread executa de maneira ind
 Nosso programa terá duas:
 ### Coder Routine
 É o loop de trabalho de cada coder. As etapas dela são respectivamente:
-1. Checar através da dead_flag se a simulação terminou.
-2. Se não terminou, rode o ciclo completo:
+1. Checar se dongle direito é igual a dongle esquerdo, se sim sigifica que tem apenas 1 coder e a thread dorme até entrar em burnout.
+2. Checar através da dead_flag se a simulação terminou.
+3. Se não terminou, rode o ciclo completo
    1. Pegue os dois dongles (requisição feita sequencialmente, leia [[[GUIDE] Dongles (heap‐queue e scheduler)]])
    2. Faça o log dos dois dongles.
    3. last_compile = get_current_time()
