@@ -1,1 +1,1 @@
-Aqui é onde iremos usar a priority queue que descrevo no [[[GUIDE] Heap]]
+Aqui é onde iremos usar a priority queue que descrevo no [[[GUIDE] Heap (priority queue)]]
