@@ -41,7 +41,6 @@ A função fará o seguinte:
 1. Se a->priority < b->priority, então **a** é melhor (min-heap, menor = melhor)
 2. Se a->priority > b->priority, então **b** é melhor (min-heap, menor = melhor)
 3. Se a->priority == b->priority, então teremos que decidir por _sequência_, é melhor o nó que entrou primeiro na fila.
-4. Se a->priority == b->priority e os dois entraram ao mesmo tempo na fila, os nós são equivalentes. (fallback defensivo, nunca vai acontecer na simulação).
 
 Na nossa implementação, podemos usar uma única função, que estará em t_heap, para realizar a lógica acima independente do scheduler ser FIFO ou EDF. Nos dois casos, a função segue a mesma. \
 O que muda é a _priority_ de um node. A propriedade _priority_ de cada node será definida com base no scheduler escolhido. Em caso de FIFO, _node.priority = get_current_time()_, já em caso de EDF será _node.priority = coder->last_compile + sim->time_to_burnout_. 
