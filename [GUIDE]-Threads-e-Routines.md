@@ -28,7 +28,7 @@ Dessa forma, uma thread pode trancar o cadeado, modificar a variável, e só ent
 São essenciais para a sincronização de threads desse programa, responsáveis por permitir que threads durmam enquanto esperam uma mudança numa condição e sejam acordadas quando essa mudança acontece. \
 É importante avisar que essas _condvars_, no código pthread_cond_t (e suas variações), não armazenam a condição em si, elas são apenas o mecanismo que permite que uma thread durma e seja acordada quando a condição mudar. \
 Para que isso funcione, é necessário que a condição em si, o dado, esteja sempre acompanhado de um mutex tanto para ler quanto para escrever. \
-Sem um mutex, pode acontecer um lost wake-up race, que é quando uma thread checa se a condição mudou, não mudou, e então dorme, mas antes de dormir a condição muda e todas as threads são notificadas. O problema é que como a thread ainda estava acordada, ela perde a notificação e dorme indefinidamente.
+Sem um mutex, pode acontecer um lost wake-up race, que é quando uma thread checa a condição, ela ainda não mudou, e decide dormir, mas antes de dormir a condição muda e o broadcast é chamado (todas as threads são notificadas/acordadas). O problema é que como a thread ainda estava acordada, ela perde a notificação e dorme até ser notificada novamente.
 
 # Routines
 São blocos de código, como uma função, que uma Thread executa de maneira independente do resto do programa. Também são chamadas de tarefas, Tasks. \
