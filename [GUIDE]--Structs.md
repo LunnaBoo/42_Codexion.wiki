@@ -120,6 +120,3 @@ l_dongle = &dongles[(i + 1) % nb] // O dongle esquerdo do coder i é o dongle (i
 Aqui *nb* é o número total de coders, e consequentemente de dongles, e o módulo é importante para que quando o i se torne equivalente a nb ele retorne ao primeiro dongle. \
 Ou seja, se i=3 e nb=4, e queremos o dongle esquerdo do coder 3, então faremos 3 + 1 = 4. Acontece que o dongle 4 não existe, levando em consideração que a lista de dongles é indexada a zero. Então a essa altura já temos dongle[0] até dongle[3], totalizando 4. \
 É aqui que entra o % nb, 4 % 4 = 0, ou seja, o dongle a esquerda do coder 3 é o dongle[0]. Essa é uma estratégia básica de fazer com que o array volte ao começo após chegar no limite, impedindo que acesse memória não alocada.
-
-**Nota** \
-_Existe um compile_lock no meu código, mas removi todas menções a ele nesse guia por ter perdido o sentido na minha implementação final. Fazia sentido no começo, mas depois deixou de fazer. Veja a página [[[GUIDE] Threads e Routines]]._
