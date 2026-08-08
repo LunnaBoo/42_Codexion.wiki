@@ -1,2 +1,0 @@
-- Always pass everything by reference. Most importantly structs.
-- When accessing arguments inside routines always cast the argument from void * back to the desired type.
