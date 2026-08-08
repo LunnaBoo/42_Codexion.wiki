@@ -1,3 +1,10 @@
+Welcome to my Codexion's wiki! Take a look at the [GUIDE] pages in case you're developing your own Codexion or if curious about my development process and decisions. o7
+
+#### Disclaimer
+Everything below this point is outdated and was written by me in the first day of development mostly using this guide https://medium.com/@ruinadd/philosophers-42-guide-the-dining-philosophers-problem-893a24bc0fe2 to sketch the project's core. Writing down a plan like this one may seem like a waste of time, but having a basic plan of what your project will look right from the beginning actually saves time in comparison to coding blindly. \
+When doing this avoid over-using AI, do not hand architecture decisions to a machine or IT WILL backfire. You've been warned.
+***
+
 # Backlog
 ## Parser
 1. Make it accept only 8 arguments, no more no less.
