@@ -95,7 +95,7 @@ if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
 	return (0);
 }
 ```
-Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falhar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
+Se o segundo mutex falhar, destruimos o primeiro e retornamos. Siga essa lógica pra tudo daqui em diante.
 
 Já que usei os mutexes de exemplo, vou aproveitar para explicar o porquê de cada um deles existir. O *dead_lock* protege a variável *dead_flag*, que serve pra sinalizar o fim da simulação.
 
