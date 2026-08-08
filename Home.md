@@ -72,3 +72,7 @@ It will detect burnout by checking
 2. Monitor Thread locks same mutex, reads last_compile, calculates elapsed time.
 3. Monitor Thread detects death, locks mutex, prints log, sets dead_flag = 1, unlocks mutex.
 4. Routine Thread (at the top of its loop, or after waking from sleep) checks: if (dead_flag == 1) return (NULL); and exits without printing anything.
+
+## Rules
+- Always pass everything by reference. Most importantly structs.
+- When accessing arguments inside routines always cast the argument from void * back to the desired type.
