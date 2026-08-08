@@ -49,10 +49,10 @@ Será responsável por monitorar a simulação, checando a cada 1ms, e a parar q
 As etapas dela são, respectivamente:
 1. Lock no compile_lock
 2. While(1):
-   2. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
-   3. Unlock no compile_lock
-   2. usleep(1000), checar de novo a cada 1 ms.
-   3. Lock no compile_lock
+   1. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
+   2. Unlock no compile_lock
+   3. usleep(1000), checar de novo a cada 1 ms.
+   4. Lock no compile_lock
 3. Unlock no compile_lock
 4. mutex_lock no dead_lock
 5. dead_flag = 1
