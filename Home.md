@@ -1,5 +1,5 @@
 Welcome to my Codexion's wiki! Take a look at the [GUIDE] pages in case you're developing your own Codexion or if curious about my development process and decisions. o7 \
-**NOTE**
+**NOTE**:
 The guide pages are in brazilian portuguese since I make these mostly with my brazilian peers in mind. I'll consider translating if anyone asks for it ;p
 
 #### Disclaimer
