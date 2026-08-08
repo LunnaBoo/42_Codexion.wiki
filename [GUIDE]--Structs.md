@@ -59,6 +59,7 @@ typedef struct s_coder
 	t_dongle		*r_dongle;
 	t_dongle		*l_dongle;
 	pthread_mutex_t	*dead_lock;
+        pthread_mutex_t	*compile_lock;
 	pthread_mutex_t	*print_lock;
 	t_simulation	*sim;
 }	t_coder;
@@ -70,6 +71,7 @@ typedef struct s_simulation
 	long			start_time;
 	int				dead_flag;
 	pthread_mutex_t	dead_lock;
+        pthread_mutex_t	compile_lock;
 	pthread_mutex_t	print_lock;
 	long			time_to_burnout;
 	long			time_to_compile;
@@ -95,9 +97,11 @@ if (pthread_mutex_init(&sim->print_lock, NULL) != 0)
 	return (0);
 }
 ```
-Se o segundo mutex falhar, destruimos o primeiro e retornamos. Siga essa lógica pra tudo daqui em diante.
+Se o segundo mutex falhar, destruimos o primeiro e retornamos. Se o terceiro falhar, destruimos todos os anteriores e retornamos. Siga essa lógica pra tudo daqui em diante.
 
 Já que usei os mutexes de exemplo, vou aproveitar para explicar o porquê de cada um deles existir. O *dead_lock* protege a variável *dead_flag*, que serve pra sinalizar o fim da simulação.
+
+O *compile_lock* que protege as variáveis *compiling_score* e *last_compile* de cada coder, que são alteradas múltiplas vezes durante a simulação. Isso é importante para que a *Monitor Thread* seja capaz de monitorar essas variáveis sem correr riscos de ler lixo nem valores datados. \
 
 Já o *print_lock* é necessário para evitar que as mensagens de log (coder X fez tal coisa etc) não se sobreponham.
 
