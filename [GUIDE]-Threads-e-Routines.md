@@ -47,13 +47,15 @@ Não esqueça que a cada ação do coder (compiling, debugging e refactoring) ex
 ### Monitor Routine
 Será responsável por monitorar a simulação, checando a cada 1ms, e a parar quando chegar ao fim, dentro dos 10ms de tolerância. \
 As etapas dela são, respectivamente:
-1. While(1):
-   1. Lock no compile_lock
+1. Lock no compile_lock
+2. While(1):
    2. Checar se algum coder teve burnout ou se **todos** completaram o quota. Se sim, break.
    3. Unlock no compile_lock
-   2. Se não, usleep(1000), checar de novo a cada 1 ms.
-2. mutex_lock no dead_lock
-3. dead_flag = 1
-4. Unlock no dead_lock
-5. pthread_cond_broadcast em TODOS os dongles para acordar todos os coders em suas filas de espera. (sem isso, eles só retornariam quando o cooldown expirasse).
-6. Se houve burnout, faça o log do burnout. Simulação finalizada.
+   2. usleep(1000), checar de novo a cada 1 ms.
+   3. Lock no compile_lock
+3. Unlock no compile_lock
+4. mutex_lock no dead_lock
+5. dead_flag = 1
+6. Unlock no dead_lock
+7. pthread_cond_broadcast em TODOS os dongles para acordar todos os coders em suas filas de espera. (sem isso, eles só retornariam quando o cooldown expirasse).
+8. Se houve burnout, faça o log do burnout. Simulação finalizada.
