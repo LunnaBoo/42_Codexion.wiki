@@ -118,4 +118,4 @@ Ou seja, se i=3 e nb=4, e queremos o dongle esquerdo do coder 3, então faremos 
 É aqui que entra o % nb, 4 % 4 = 0, ou seja, o dongle a esquerda do coder 3 é o dongle[0]. Essa é uma estratégia básica de fazer com que o array volte ao começo após chegar no limite, impedindo que acesse memória não alocada.
 
 **Nota** \
-_Existe um compile_lock no meu código, mas removi todas menções a ele nesse guia por ter pedido sentido na minha implementação final. Fazia sentido no começo, mas depois deixou de fazer. Veja a página [[[GUIDE] Threads e Routines]]._
+_Existe um compile_lock no meu código, mas removi todas menções a ele nesse guia por ter perdido o sentido na minha implementação final. Fazia sentido no começo, mas depois deixou de fazer. Veja a página [[[GUIDE] Threads e Routines]]._
